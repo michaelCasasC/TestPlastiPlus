@@ -22,7 +22,7 @@ const categoriasProductos = [
       {
         nombre: "Fundas Naturales",
         descripcion: "Fundas ecológicas o biodegradables para diferentes tipos de comercio.",
-        imagen: "/images/productos/naturales.jpeg",
+        imagen: "/images/productos/naturales2.jpeg",
       },
       {
         nombre: "Fundas Polifan",

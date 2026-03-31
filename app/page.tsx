@@ -12,13 +12,13 @@ export default function Home() {
   return (
     <main className="overflow-x-hidden">
       <Navbar />
-      
+
       {/* Hero Section */}
       <div className="relative w-full min-h-[600px] md:h-[700px] overflow-hidden mt-20 flex items-center">
         {/* Imagen fondo con zoom suave */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/productos.png"
+            src="/images/Productos.png"
             alt="PlastiPlus - Soluciones en Plásticos"
             fill
             priority
@@ -53,7 +53,9 @@ export default function Home() {
           <div className="flex flex-col gap-6 md:gap-8 max-w-3xl">
             {/* Tag superior */}
             <div className="inline-flex items-center justify-center rounded-full bg-orange-100 px-4 py-1 w-fit animate-fade-in-down">
-              <p className="text-xs md:text-sm font-bold text-orange-600 tracking-wider">FABRICACIÓN Y DISTRIBUCIÓN</p>
+              <p className="text-xs md:text-sm font-bold text-orange-600 tracking-wider">
+                FABRICACIÓN Y DISTRIBUCIÓN
+              </p>
             </div>
 
             {/* Títulos principales */}
@@ -76,10 +78,16 @@ export default function Home() {
 
             {/* Botones de acción */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4 animate-fade-in-up">
-              <Link href="/productos" className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-full font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-xl shadow-orange-500/20 text-center flex items-center justify-center">
+              <Link
+                href="/productos"
+                className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-full font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-xl shadow-orange-500/20 text-center flex items-center justify-center"
+              >
                 Explorar Categorías
               </Link>
-              <Link href="/tienda" className="bg-white border-2 border-gray-200 hover:border-orange-200 hover:bg-orange-50 text-gray-900 px-8 py-4 rounded-full font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-lg text-center flex items-center justify-center">
+              <Link
+                href="/tienda"
+                className="bg-white border-2 border-gray-200 hover:border-orange-200 hover:bg-orange-50 text-gray-900 px-8 py-4 rounded-full font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-lg text-center flex items-center justify-center"
+              >
                 Tienda Digital
               </Link>
             </div>
