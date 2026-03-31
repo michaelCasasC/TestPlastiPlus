@@ -1,0 +1,171 @@
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import { Award, Lightbulb, Handshake, Users } from "lucide-react";
+
+const valores = [
+  {
+    icon: Award,
+    titulo: "Calidad",
+    descripcion: "Estándares técnicos rigurosos en cada uno de nuestros productos.",
+  },
+  {
+    icon: Lightbulb,
+    titulo: "Innovación",
+    descripcion: "Búsqueda constante de materiales y procesos más eficientes.",
+  },
+  {
+    icon: Handshake,
+    titulo: "Compromiso",
+    descripcion: "Lealtad y cumplimiento con los tiempos de nuestros clientes.",
+  },
+  {
+    icon: Users,
+    titulo: "Servicio al Cliente",
+    descripcion: "Atención personalizada y técnica para cada requerimiento.",
+  },
+];
+
+export default function Empresa() {
+  return (
+    <>
+      {/* ====================== HERO ====================== */}
+      <section className="bg-white">
+        <div className="relative h-[580px] md:h-[650px] flex items-center overflow-hidden">
+          {/* Imagen */}
+          <div className="absolute inset-0 z-0">
+            <Image
+              src="/images/empresa/heroEmpresa.png"
+              alt="Plastiplus - Almacén y productos"
+              fill
+              className="object-cover animate-subtle-zoom"
+              priority
+            />
+            <div className="absolute inset-0 bg-black/60" />
+          </div>
+
+          {/* Contenido */}
+          <div className="relative z-10 max-w-5xl mx-auto px-6 text-center text-white">
+            <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-5 py-2 rounded-full mb-6 animate-fade-in-down">
+              <span className="text-sm font-medium tracking-widest">
+                EXCELENCIA EN DISTRIBUCIÓN
+              </span>
+            </div>
+
+            <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-6 animate-fade-in-up">
+              Sobre Nuestra Empresa
+            </h1>
+
+            <p className="text-xl md:text-2xl max-w-3xl mx-auto text-gray-200 animate-fade-in-up">
+              Conectamos las mejores soluciones en empaques y productos de consumo masivo para
+              negocios y distribuidores.
+            </p>
+
+            <div className="mt-10 flex justify-center animate-fade-in-up">
+              <div className="bg-orange-500 text-white px-6 py-2 rounded-xl font-bold text-lg inline-flex items-center gap-2 shadow-lg">
+                PLASTI PLUS
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ====================== QUIENES SOMOS ====================== */}
+        <div className="max-w-7xl mx-auto px-6 py-20">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="space-y-8">
+              <div className="flex items-center gap-3 animate-fade-in-left">
+                <div className="h-px w-12 bg-orange-500" />
+                <span className="text-orange-600 font-medium tracking-widest">CONÓCENOS</span>
+              </div>
+
+              <h2 className="text-4xl font-bold text-gray-900 animate-fade-in-up">
+                ¿Quiénes Somos?
+              </h2>
+
+              <div className="text-lg text-gray-700 leading-relaxed space-y-6">
+                <p className="animate-fade-in-up">
+                  Nos especializamos en la comercialización de productos de consumo masivo, con un
+                  enfoque técnico en empaques termoformados y flexibles de alta calidad.
+                </p>
+
+                <p className="animate-fade-in-up">
+                  Nuestro objetivo es ofrecer soluciones que optimicen la operación de negocios y
+                  distribuidores, garantizando calidad, eficiencia y confianza.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-12">
+                <div className="bg-gray-50 border border-gray-100 p-8 rounded-3xl animate-fade-in-up hover:shadow-md transition-all">
+                  <div className="font-semibold text-orange-600 mb-2">ESPECIALIZACIÓN</div>
+                  <div className="text-xl font-medium text-gray-900">Empaques Técnicos</div>
+                </div>
+
+                <div className="bg-gray-50 border border-gray-100 p-8 rounded-3xl animate-fade-in-up hover:shadow-md transition-all">
+                  <div className="font-semibold text-orange-600 mb-2">ENFOQUE</div>
+                  <div className="text-xl font-medium text-gray-900">Eficiencia B2B</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-video lg:aspect-auto lg:h-full min-h-[420px] animate-fade-in-right">
+              <Image
+                src="/images/Empresa/quienesSomos.jpg"
+                alt="Proceso de producción Plastiplus"
+                fill
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <NuestrosValores />
+    </>
+  );
+}
+
+export function NuestrosValores() {
+  return (
+    <>
+      <section className="py-20 bg-gray-100">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-3 mb-4 animate-fade-in-down">
+              <div className="h-px w-12 bg-orange-500" />
+              <span className="text-orange-600 font-medium tracking-widest">NUESTROS PILARES</span>
+            </div>
+
+            <h2 className="text-4xl font-bold text-gray-900 mb-4 animate-fade-in-up">
+              Nuestros Valores
+            </h2>
+
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto animate-fade-in-up">
+              Los pilares que sostienen cada entrega y cada relación comercial en Plasti Plus.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {valores.map((valor, index) => {
+              const Icon = valor.icon;
+              return (
+                <div
+                  key={index}
+                  className="bg-white border border-gray-100 hover:border-orange-200 p-8 rounded-3xl transition-all hover:shadow-xl group animate-fade-in-up"
+                >
+                  <div className="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-orange-200 transition-colors duration-300">
+                    <Icon className="w-8 h-8 text-orange-500 group-hover:scale-110 transition-transform" />
+                  </div>
+
+                  <h3 className="text-xl font-semibold text-gray-900 mb-3">{valor.titulo}</h3>
+
+                  <p className="text-gray-600 leading-relaxed">{valor.descripcion}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

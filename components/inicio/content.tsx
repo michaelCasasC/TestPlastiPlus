@@ -1,0 +1,173 @@
+import { Package, Box, Truck } from "lucide-react";
+
+const features = [
+  {
+    icon: Package,
+    title: "Soluciones Innovadoras",
+    description:
+      "Ofrecemos empaques y productos diseñados para optimizar la logística y presentación de tu negocio con estándares internacionales.",
+  },
+  {
+    icon: Box,
+    title: "Amplio Catálogo",
+    description:
+      "Más de 20 categorías de productos para consumo masivo que cubren todas las necesidades de distribución y retail.",
+  },
+  {
+    icon: Truck,
+    title: "Distribución Estratégica",
+    description:
+      "Ubicados en Santo Domingo de los Tsáchilas, el corazón logístico del Ecuador, conectando marcas y negocios eficientemente.",
+  },
+];
+
+export function Features() {
+  return (
+    <section className="bg-gray-100 py-12 md:py-16 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+        {features.map((feature, i) => {
+          const Icon = feature.icon;
+
+          return (
+            <div key={i} className="flex flex-col gap-4 items-center md:items-start text-center md:text-left group transition-all duration-300">
+              {/* Icono */}
+              <div className="w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-lg bg-orange-500 text-white group-hover:bg-orange-600 group-hover:scale-110 transition-all duration-300 shadow-lg shadow-orange-500/20">
+                <Icon size={22} />
+              </div>
+
+              {/* Título */}
+              <h3 className="font-semibold text-lg text-gray-900 group-hover:text-orange-600 transition-colors duration-300">{feature.title}</h3>
+
+              {/* Descripción */}
+              <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+import {
+  BottleWine,
+  Recycle,
+  Utensils,
+  ShoppingBag,
+  Hand,
+  SprayCan,
+  Layers,
+  Martini,
+} from "lucide-react";
+import { Film } from "lucide-react";
+
+const categories = [
+  { name: "Botellas Plásticas", icon: BottleWine },
+  { name: "Envases PET", icon: Recycle },
+  { name: "Envases Descartables", icon: Utensils },
+  { name: "Fundas Tipo Camiseta", icon: ShoppingBag },
+  { name: "Fundas de Papel", icon: Package },
+  { name: "Guantes", icon: Hand },
+  { name: "Limpieza y Hogar", icon: SprayCan },
+  { name: "Servilletas y Toallas", icon: Layers },
+  { name: "Vasos Plásticos", icon: Martini },
+  { name: "Rollos Film y Cintas", icon: Film },
+];
+
+export function Catalog() {
+  return (
+    <section className="bg-gray-100 py-12 md:py-16">
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Título */}
+        <h2 className="text-2xl font-semibold text-gray-900 text-center md:text-left">Nuestras Categorías</h2>
+
+        {/* Línea naranja */}
+        <div className="w-16 h-1 bg-orange-500 mt-2 mb-10 rounded mx-auto md:mx-0"></div>
+
+        {/* Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+          {categories.map((cat, i) => {
+            const Icon = cat.icon;
+
+            return (
+              <div
+                key={i}
+                className="bg-white rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 p-4 md:p-6 flex flex-col items-center justify-center text-center gap-3 border border-transparent hover:border-orange-100 group"
+              >
+                <div className="p-3 rounded-full bg-orange-50 group-hover:bg-orange-100 transition-colors duration-300">
+                  <Icon size={28} className="text-orange-600 group-hover:scale-110 transition-transform duration-300" />
+                </div>
+
+                <p className="text-xs md:text-sm font-medium text-gray-700 group-hover:text-orange-600 transition-colors duration-300">{cat.name}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+import Image from "next/image";
+import { Target, Eye } from "lucide-react";
+
+export default function AboutSection() {
+  return (
+    <section className="bg-white py-12 md:py-20 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
+        {/* Imagen */}
+        <div className="relative w-full h-64 sm:h-80 md:h-[450px] group">
+          <Image
+            src="/images/misionVision.png"
+            alt="Misión y Visión PlastiPlus"
+            fill
+            className="object-contain transition-transform duration-700 group-hover:scale-105"
+          />
+        </div>
+
+        {/* Contenido */}
+        <div className="text-center md:text-left">
+          <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 leading-snug">
+            Nuestra Trayectoria y Compromiso
+          </h2>
+
+          {/* Línea decorativa */}
+          <div className="w-16 h-1 bg-orange-500 mt-3 mb-8 md:mb-10 rounded mx-auto md:mx-0"></div>
+
+          {/* Misión */}
+          <div className="flex flex-col sm:flex-row gap-4 mb-8 items-center sm:items-start text-center sm:text-left group cursor-default">
+            <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-orange-100 text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-all duration-300 shadow-sm">
+              <Target size={20} />
+            </div>
+
+            <div className="group-hover:translate-x-1 transition-transform duration-300">
+              <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-orange-600 transition-colors duration-300">Misión</h3>
+
+              <p className="text-gray-600 text-sm leading-relaxed">
+                Proveer soluciones integrales de empaques y consumo masivo con los más altos
+                estándares de calidad, impulsando el crecimiento de nuestros clientes a través de
+                una cadena de suministro eficiente y confiable.
+              </p>
+            </div>
+          </div>
+
+          {/* Visión */}
+          <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start text-center sm:text-left group cursor-default">
+            <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-orange-100 text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-all duration-300 shadow-sm">
+              <Eye size={20} />
+            </div>
+
+            <div className="group-hover:translate-x-1 transition-transform duration-300">
+              <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-orange-600 transition-colors duration-300">Visión</h3>
+
+              <p className="text-gray-600 text-sm leading-relaxed">
+                Ser el referente nacional en la distribución de productos de consumo masivo y
+                empaques, reconocidos por nuestra innovación logística y compromiso con la
+                sostenibilidad en el Ecuador.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
