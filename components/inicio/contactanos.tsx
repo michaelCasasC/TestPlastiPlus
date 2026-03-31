@@ -21,7 +21,9 @@ export default function Contactanos() {
             {/* Parte izquierda: Información de contacto */}
             <div className="p-8 md:p-12 flex flex-col">
               <div className="text-center md:text-left">
-                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Ponte en Contacto</h2>
+                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+                  Ponte en Contacto
+                </h2>
                 <p className="text-gray-600 mb-8 md:mb-10 text-sm md:text-base">
                   Estamos listos para atender tus requerimientos corporativos.
                 </p>
@@ -33,7 +35,9 @@ export default function Contactanos() {
                   <MapPin className="w-full h-full" />
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900 mb-1 group-hover:text-orange-600 transition-colors duration-300">Dirección</p>
+                  <p className="font-medium text-gray-900 mb-1 group-hover:text-orange-600 transition-colors duration-300">
+                    Dirección
+                  </p>
                   <p className="text-gray-600 text-sm leading-relaxed">{direccion}</p>
                 </div>
               </div>
@@ -44,7 +48,9 @@ export default function Contactanos() {
                   <Mail className="w-full h-full" />
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900 mb-1 group-hover:text-orange-600 transition-colors duration-300">Email</p>
+                  <p className="font-medium text-gray-900 mb-1 group-hover:text-orange-600 transition-colors duration-300">
+                    Email
+                  </p>
                   <a
                     href={`mailto:${email}`}
                     className="text-gray-600 text-sm hover:text-orange-600 transition-colors break-all font-medium"
@@ -60,7 +66,9 @@ export default function Contactanos() {
                   <Share2 className="w-full h-full" />
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900 mb-3 group-hover:text-orange-600 transition-colors duration-300">Síguenos</p>
+                  <p className="font-medium text-gray-900 mb-3 group-hover:text-orange-600 transition-colors duration-300">
+                    Síguenos
+                  </p>
                   <div className="flex flex-col gap-2 text-gray-600 text-sm">
                     <a
                       href={`https://www.instagram.com/${instagram}`}

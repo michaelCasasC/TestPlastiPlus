@@ -259,11 +259,6 @@ export default function CatalogoProductos() {
                     </li>
                   ))}
                 </ul>
-
-                <button className="mt-8 w-full flex items-center justify-center gap-2 bg-gray-900 hover:bg-black text-white py-3 rounded-2xl transition-all hover:scale-105 animate-fade-in">
-                  <Download className="w-5 h-5" />
-                  Descargar Catálogo PDF
-                </button>
               </div>
             </div>
           </div>
