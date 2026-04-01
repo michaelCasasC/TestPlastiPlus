@@ -214,13 +214,24 @@ export default function CatalogoProductos() {
   const categorias = ["Todas", ...categoriasProductos.map((c) => c.categoria)];
 
   return (
-    <section className="py-16 bg-[#fffdf6] mt-20">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="relative py-16 bg-[#fffdf6] mt-20 overflow-hidden">
+      {/* Fondo con imagen, opacidad baja y desvanecimiento hacia abajo */}
+      <div
+        className="absolute inset-0 z-0 opacity-50 pointer-events-none"
+        style={{
+          backgroundImage: 'url("/images/Empresa/heroEmpresa.png")',
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          maskImage: "linear-gradient(to bottom, black, transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
+        }}
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row justify-center items-start lg:items-center mb-12 gap-6 animate-fade-in">
-          <div className="flex flex-col gap-6 justify-center text-center items-center">
+        <div className="flex flex-col lg:flex-row justify-center items-start lg:items-center mb-12 gap-6 animate-fade-in relative">
+          <div className="flex flex-col gap-6 justify-center text-center items-center bg-orange-50/60 backdrop-blur-md p-8 md:p-12 rounded-[40px] shadow-sm border border-white/50 w-full max-w-4xl mx-auto">
             <div>
-              <div className="inline-flex items-center justify-center rounded-full bg-orange-100 px-4 py-1 w-fit  mb-10">
+              <div className="inline-flex items-center justify-center rounded-full bg-orange-100 px-4 py-1 w-fit mb-6">
                 <p className="text-xs md:text-sm font-bold text-orange-400 tracking-wider">
                   GARANTIZAMOS CALIDAD
                 </p>
@@ -284,15 +295,15 @@ export default function CatalogoProductos() {
                 {productosFiltrados.map((producto, index) => (
                   <div
                     key={index}
-                    className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all group animate-fade-in"
-                    style={{ animationDelay: `${index * 40}ms` }} // ← Delay muy pequeño y natural
+                    className="bg-white/60 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all group animate-fade-in"
+                    style={{ animationDelay: `${index * 40}ms` }} // ← Delay muy pequeño
                   >
-                    <div className="relative h-64 bg-orange-50 overflow-hidden">
+                    <div className="relative h-64 w-full overflow-hidden">
                       <Image
                         src={producto.imagen}
                         alt={producto.nombre}
                         fill
-                        className="object-contain p-6 group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover p-6 group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
 

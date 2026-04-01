@@ -69,16 +69,68 @@ import {
 import { Film } from "lucide-react";
 
 const categories = [
-  { name: "Botellas Plásticas", icon: BottleWine },
-  { name: "Envases PET", icon: Recycle },
-  { name: "Envases Descartables", icon: Utensils },
-  { name: "Fundas Tipo Camiseta", icon: ShoppingBag },
-  { name: "Fundas de Papel", icon: Package },
-  { name: "Guantes", icon: Hand },
-  { name: "Limpieza y Hogar", icon: SprayCan },
-  { name: "Servilletas y Toallas", icon: Layers },
-  { name: "Vasos Plásticos", icon: Martini },
-  { name: "Rollos Film y Cintas", icon: Film },
+  {
+    name: "Botellas Plásticas",
+    region: "Envases y embalaje",
+    image: "/images/categoriaInicio/botellasP.jpeg",
+    description: "Botellas de diferentes tamaños y capacidades para bebidas y productos líquidos.",
+  },
+  {
+    name: "Envases PET",
+    region: "Envases y embalaje",
+    image: "/images/categoriaInicio/pet.jpeg",
+    description: "Envases PET transparentes y resistentes, ideales para alimentos y bebidas.",
+  },
+  {
+    name: "Descartables",
+    region: "Productos de un solo uso",
+    image: "/images/categoriaInicio/desechables.jpeg",
+    description: "Platos, vasos, cubiertos y accesorios desechables para eventos y restaurantes.",
+  },
+  {
+    name: "Fundas Camiseta",
+    region: "Bolsas plásticas",
+    image: "/images/categoriaInicio/fundasCamiseta.jpeg",
+    description: "Fundas tipo camiseta, prácticas y resistentes para el transporte de productos.",
+  },
+  {
+    name: "Fundas de Papel",
+    region: "Bolsas ecológicas",
+    image: "/images/categoriaInicio/fundasPapel.jpeg",
+    description: "Bolsas de papel kraft, una opción más sostenible y elegante.",
+  },
+  {
+    name: "Guantes",
+    region: "Protección personal",
+    image: "/images/categoriaInicio/guantes.jpeg",
+    description: "Guantes de nitrilo, látex y vinilo para uso alimentario e industrial.",
+  },
+  {
+    name: "Limpieza y Hogar",
+    region: "Productos de limpieza",
+    image: "/images/categoriaInicio/limpieza.jpeg",
+    description:
+      "Detergentes, desinfectantes, escobas y artículos para el mantenimiento del hogar.",
+  },
+  {
+    name: "Servilletas y Toallas",
+    region: "Papelería desechable",
+    image: "/images/categoriaInicio/servilletas.jpeg",
+    description: "Servilletas, toallas de papel y rollos para uso en restaurantes y hogares.",
+  },
+  {
+    name: "Vasos Plásticos",
+    region: "Productos de un solo uso",
+    image: "/images/categoriaInicio/vasos.jpeg",
+    description:
+      "Vasos desechables de diferentes tamaños y capacidades para bebidas frías y calientes.",
+  },
+  {
+    name: "Rollos Film y Cintas",
+    region: "Embalaje y protección",
+    image: "/images/categoriaInicio/cintas.jpeg",
+    description: "Film stretch, papel aluminio, cintas adhesivas y materiales para embalaje.",
+  },
 ];
 
 export function Catalog() {
@@ -93,35 +145,50 @@ export function Catalog() {
         {/* Línea naranja */}
         <div className="w-16 h-1 bg-orange-500 mt-2 mb-10 rounded mx-auto md:mx-0"></div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
-          {categories.map((cat, i) => {
-            const Icon = cat.icon;
+        {/* Grid de tarjetas */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+          {categories.map((cat, i) => (
+            <div
+              key={i}
+              style={{ backgroundImage: `url(${cat.image})` }}
+              className="group relative h-50 rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-cover bg-center bg-no-repeat flex flex-col justify-between"
+            >
+              {/* Overlay oscuro */}
+              <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70 group-hover:from-black/50 group-hover:via-black/30 group-hover:to-black/50 transition-all duration-500"></div>
 
-            return (
-              <div
-                key={i}
-                className="bg-white rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 p-4 md:p-6 flex flex-col items-center justify-center text-center gap-3 border border-transparent hover:border-orange-100 group"
-              >
-                <div className="p-3 rounded-full bg-orange-50 group-hover:bg-orange-100 transition-colors duration-300">
-                  <Icon
-                    size={28}
-                    className="text-orange-600 group-hover:scale-110 transition-transform duration-300"
-                  />
+              {/* Contenido */}
+              <div className="relative z-10 p-6 flex flex-col h-full">
+                {/* Nombre (arriba) */}
+                <div>
+                  <p className="text-white text-xl md:text-2xl font-semibold tracking-tight drop-shadow-md">
+                    {cat.name}
+                  </p>
+                  {/* Subtítulo pequeño como en la imagen */}
+                  {cat.region && (
+                    <p className="text-white/90 text-sm mt-1 font-medium">{cat.region}</p>
+                  )}
                 </div>
 
-                <p className="text-xs md:text-sm font-medium text-gray-700 group-hover:text-orange-600 transition-colors duration-300">
-                  {cat.name}
-                </p>
+                {/* Descripción pequeña (abajo)
+                <div className="mt-auto">
+                  <p className="text-white/80 text-sm leading-relaxed line-clamp-3">
+                    {cat.description || "Descubre nuestra selección premium."}
+                  </p>
+                </div>
+                 */}
               </div>
-            );
-          })}
+
+              {/* Flecha opcional (como en tu imagen) */}
+              <div className="absolute bottom-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <span className="text-white text-3xl">→</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
 }
-
 import Image from "next/image";
 import { Target, Eye } from "lucide-react";
 
@@ -130,12 +197,12 @@ export default function AboutSection() {
     <section className="bg-white py-12 md:py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
         {/* Imagen */}
-        <div className="relative w-full h-64 sm:h-80 md:h-[450px] group">
+        <div className="relative w-full h-64 sm:h-80 md:h-[450px] group rounded-4xl overflow-hidden">
           <Image
-            src="/images/misionVision.png"
+            src="/images/misionV.png"
             alt="Misión y Visión PlastiPlus"
             fill
-            className="object-contain transition-transform duration-700 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
         </div>
 

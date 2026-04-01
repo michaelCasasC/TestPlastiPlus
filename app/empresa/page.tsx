@@ -10,7 +10,7 @@ export default function EmpresaPage() {
       <Navbar />
       <Empresa />
       <AboutSection />
-      <NuestrosValores />
+
       <Footer />
     </main>
   );

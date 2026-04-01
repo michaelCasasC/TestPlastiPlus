@@ -11,7 +11,7 @@ export default function Contactanos() {
 
   // Link de Google Maps con la dirección real
   //const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccion)}`;
-  const googleMapsUrl = "https://www.google.com/maps?q=-0.282768,-79.1877308&output=embed";
+  const googleMapsUrl = "https://www.google.com/maps?q=-0.2771018,-79.1957626&output=embed";
 
   return (
     <section className="py-12 md:py-16 bg-gray-200">

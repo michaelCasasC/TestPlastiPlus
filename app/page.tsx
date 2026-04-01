@@ -97,7 +97,7 @@ export default function Home() {
 
       <Features />
       <Catalog />
-      <AboutSection />
+
       <AsesoresDeVentas />
       <Contactanos />
       <Footer />

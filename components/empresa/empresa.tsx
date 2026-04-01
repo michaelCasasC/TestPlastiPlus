@@ -33,15 +33,19 @@ export default function Empresa() {
       {/* ====================== HERO ====================== */}
       <section className="bg-white">
         <div className="relative h-[580px] md:h-[650px] flex items-center overflow-hidden">
-          {/* Imagen */}
+          {/* Video de fondo */}
           <div className="absolute inset-0 z-0">
-            <Image
-              src="/images/Empresa/heroEmpresa.png"
-              alt="Plastiplus - Almacén y productos"
-              fill
-              className="object-cover animate-subtle-zoom"
-              priority
-            />
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full h-full object-cover animate-subtle-zoom"
+            >
+              <source src="/images/video/videoCorporativo.mp4" type="video/mp4" />
+            </video>
+
+            {/* Overlay oscuro */}
             <div className="absolute inset-0 bg-black/60" />
           </div>
 
@@ -114,7 +118,7 @@ export default function Empresa() {
 
             <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-video lg:aspect-auto lg:h-full min-h-[420px] animate-fade-in-right">
               <Image
-                src="/images/Empresa/quienesSomos.jpg"
+                src="/images/Empresa/quienesSomos.png"
                 alt="Proceso de producción Plastiplus"
                 fill
                 className="object-cover"
