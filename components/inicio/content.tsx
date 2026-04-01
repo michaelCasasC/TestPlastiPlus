@@ -24,7 +24,7 @@ const features = [
 export function Features() {
   return (
     <section className="bg-white py-12 md:py-16 overflow-hidden">
-      <div className="font-bold text-5xl flex flex-row justify-center mb-20">
+      <div className="font-bold text-3xl md:text-5xl flex flex-row justify-center mb-10 md:mb-20 px-4 text-center">
         ¿Por qué nos eligen?
       </div>
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -195,9 +195,9 @@ import { Target, Eye } from "lucide-react";
 export default function AboutSection() {
   return (
     <section className="bg-white py-12 md:py-20 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
         {/* Imagen */}
-        <div className="relative w-full h-64 sm:h-80 md:h-[450px] group rounded-4xl overflow-hidden">
+        <div className="relative w-full h-64 sm:h-80 md:h-[450px] group rounded-3xl md:rounded-4xl overflow-hidden shadow-lg">
           <Image
             src="/images/misionV.png"
             alt="Misión y Visión PlastiPlus"
@@ -208,52 +208,52 @@ export default function AboutSection() {
 
         {/* Contenido */}
         <div className="text-center md:text-left">
-          <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 leading-snug">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight">
             Nuestra Trayectoria y Compromiso
           </h2>
 
           {/* Línea decorativa */}
-          <div className="w-16 h-1 bg-orange-500 mt-3 mb-8 md:mb-10 rounded mx-auto md:mx-0"></div>
+          <div className="w-16 h-1 bg-orange-500 mt-4 mb-8 md:mb-10 rounded mx-auto md:mx-0"></div>
 
-          {/* Misión */}
-          <div className="flex flex-col sm:flex-row gap-4 mb-8 items-center sm:items-start text-center sm:text-left group cursor-default">
-            <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-orange-100 text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-all duration-300 shadow-sm">
-              <Target size={20} />
+          <div className="space-y-8">
+            {/* Misión */}
+            <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start group cursor-default">
+              <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                <Target size={24} />
+              </div>
+
+              <div className="group-hover:translate-x-1 transition-transform duration-300">
+                <h3 className="font-bold text-lg text-gray-900 mb-2 group-hover:text-orange-600 transition-colors duration-300">
+                  Nuestra Misión
+                </h3>
+
+                <p className="text-gray-600 text-sm md:text-base leading-relaxed">
+                  Nuestra misión es ser el proveedor líder en el mercado de empaques y productos de
+                  consumo masivo, a través de soluciones innovadoras y de alta calidad que satisfagan
+                  las necesidades de nuestros clientes, ofreciendo un servicio excepcional que permita
+                  establecer relaciones sólidas y duraderas.
+                </p>
+              </div>
             </div>
 
-            <div className="group-hover:translate-x-1 transition-transform duration-300">
-              <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-orange-600 transition-colors duration-300">
-                Nuestra Misión
-              </h3>
+            {/* Visión */}
+            <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start group cursor-default">
+              <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                <Eye size={24} />
+              </div>
 
-              <p className="text-gray-600 text-sm leading-relaxed">
-                Nuestra misión es ser el proveedor líder en el mercado de empaques y productos de
-                consumo masivo, a través de soluciones innovadoras y de alta calidad que satisfagan
-                las necesidades de nuestros clientes, ofreciendo un servicio excepcional que permita
-                establecer relaciones sólidas y duraderas de la mano de fabricantes y marcas
-                reconocidas que cumplan con los estándares más exigentes de calidad.
-              </p>
-            </div>
-          </div>
+              <div className="group-hover:translate-x-1 transition-transform duration-300">
+                <h3 className="font-bold text-lg text-gray-900 mb-2 group-hover:text-orange-600 transition-colors duration-300">
+                  Nuestra Visión
+                </h3>
 
-          {/* Visión */}
-          <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start text-center sm:text-left group cursor-default">
-            <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-orange-100 text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-all duration-300 shadow-sm">
-              <Eye size={20} />
-            </div>
-
-            <div className="group-hover:translate-x-1 transition-transform duration-300">
-              <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-orange-600 transition-colors duration-300">
-                Nuestra Visión
-              </h3>
-
-              <p className="text-gray-600 text-sm leading-relaxed">
-                Nuestra visión es ser una empresa reconocida por la calidad de nuestros productos y
-                la satisfacción total de nuestros clientes. Buscamos expandir nuestra presencia en
-                nuevos mercados y fortalecer nuestra participación en los mercados existentes,
-                ofreciendo un catálogo amplio y diversificado que permita la constante mejora y la
-                adaptación al cambio, mediante una cultura de innovación y aprendizaje continuo.
-              </p>
+                <p className="text-gray-600 text-sm md:text-base leading-relaxed">
+                  Nuestra visión es ser una empresa reconocida por la calidad de nuestros productos y
+                  la satisfacción total de nuestros clientes. Buscamos expandir nuestra presencia en
+                  nuevos mercados y fortalecer nuestra participación en los mercados existentes,
+                  ofreciendo un catálogo amplio y diversificado.
+                </p>
+              </div>
             </div>
           </div>
         </div>

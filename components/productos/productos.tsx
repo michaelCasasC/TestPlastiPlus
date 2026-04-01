@@ -173,7 +173,7 @@ const categoriasProductos = [
       {
         nombre: "Temporada",
         descripcion: "Productos especiales disponibles según la temporada o festividades.",
-        imagen: "/images/productos/naturales2.jpeg",
+        imagen: "/images/productos/temporada.jpeg",
       },
     ],
   },
@@ -226,20 +226,20 @@ export default function CatalogoProductos() {
           WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
         }}
       />
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6">
         {/* Header */}
         <div className="flex flex-col lg:flex-row justify-center items-start lg:items-center mb-12 gap-6 animate-fade-in relative">
-          <div className="flex flex-col gap-6 justify-center text-center items-center bg-orange-50/60 backdrop-blur-md p-8 md:p-12 rounded-[40px] shadow-sm border border-white/50 w-full max-w-4xl mx-auto">
+          <div className="flex flex-col gap-6 justify-center text-center items-center bg-orange-50/60 backdrop-blur-md p-6 md:p-12 rounded-[30px] md:rounded-[40px] shadow-sm border border-white/50 w-full max-w-4xl mx-auto">
             <div>
-              <div className="inline-flex items-center justify-center rounded-full bg-orange-100 px-4 py-1 w-fit mb-6">
-                <p className="text-xs md:text-sm font-bold text-orange-400 tracking-wider">
+              <div className="inline-flex items-center justify-center rounded-full bg-orange-100 px-4 py-1 w-fit mb-4 md:mb-6">
+                <p className="text-[10px] md:text-sm font-bold text-orange-400 tracking-wider">
                   GARANTIZAMOS CALIDAD
                 </p>
               </div>
-              <h1 className="text-6xl font-bold text-gray-900 mb-10 text-center">
+              <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 md:mb-10 text-center">
                 Catálogo de Productos
               </h1>
-              <p className="text-lg text-orange-400 max-w-2xl">
+              <p className="text-base md:text-lg text-orange-400 max-w-2xl mx-auto">
                 Potencia tus productos con nuestros empaques
               </p>
             </div>
@@ -251,13 +251,13 @@ export default function CatalogoProductos() {
                 placeholder="Buscar productos..."
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 bg-white border border-gray-200 rounded-2xl focus:outline-none focus:border-orange-400 transition-colors"
+                className="w-full pl-11 pr-4 py-2.5 md:py-3 bg-white border border-gray-200 rounded-2xl focus:outline-none focus:border-orange-400 transition-colors text-sm md:text-base"
               />
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-10">
+        <div className="flex flex-col lg:flex-row gap-6 md:gap-10">
           {/* Sidebar */}
           {/*
           <div className="lg:w-72 flex-shrink-0">
@@ -291,7 +291,7 @@ export default function CatalogoProductos() {
                 No se encontraron productos con ese filtro.
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mx-20">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:mx-0">
                 {productosFiltrados.map((producto, index) => (
                   <div
                     key={index}
