@@ -214,31 +214,41 @@ export default function CatalogoProductos() {
   const categorias = ["Todas", ...categoriasProductos.map((c) => c.categoria)];
 
   return (
-    <section className="py-16 bg-[#f8f7f4] mt-20">
+    <section className="py-16 bg-[#fffdf6] mt-20">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-12 gap-6 animate-fade-in">
-          <div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-3">Catálogo de Productos</h1>
-            <p className="text-lg text-gray-600 max-w-2xl">
-              Soluciones de empaque de alto rendimiento diseñadas con precisión industrial.
-            </p>
-          </div>
+        <div className="flex flex-col lg:flex-row justify-center items-start lg:items-center mb-12 gap-6 animate-fade-in">
+          <div className="flex flex-col gap-6 justify-center text-center items-center">
+            <div>
+              <div className="inline-flex items-center justify-center rounded-full bg-orange-100 px-4 py-1 w-fit  mb-10">
+                <p className="text-xs md:text-sm font-bold text-orange-400 tracking-wider">
+                  GARANTIZAMOS CALIDAD
+                </p>
+              </div>
+              <h1 className="text-6xl font-bold text-gray-900 mb-10 text-center">
+                Catálogo de Productos
+              </h1>
+              <p className="text-lg text-orange-400 max-w-2xl">
+                Potencia tus productos con nuestros empaques
+              </p>
+            </div>
 
-          <div className="relative w-full max-w-md animate-fade-in">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-            <input
-              type="text"
-              placeholder="Buscar productos..."
-              value={busqueda}
-              onChange={(e) => setBusqueda(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 bg-white border border-gray-200 rounded-2xl focus:outline-none focus:border-orange-400 transition-colors"
-            />
+            <div className="relative w-full max-w-md animate-fade-in mt-2">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-400 w-5 h-5" />
+              <input
+                type="text"
+                placeholder="Buscar productos..."
+                value={busqueda}
+                onChange={(e) => setBusqueda(e.target.value)}
+                className="w-full pl-11 pr-4 py-3 bg-white border border-gray-200 rounded-2xl focus:outline-none focus:border-orange-400 transition-colors"
+              />
+            </div>
           </div>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-10">
           {/* Sidebar */}
+          {/*
           <div className="lg:w-72 flex-shrink-0">
             <div className="sticky top-6">
               <h3 className="font-semibold text-lg mb-4 animate-fade-in">Filtrar por Categoría</h3>
@@ -262,7 +272,7 @@ export default function CatalogoProductos() {
               </div>
             </div>
           </div>
-
+*/}
           {/* Grid de productos - Animación más simultánea */}
           <div className="flex-1">
             {productosFiltrados.length === 0 ? (
@@ -270,14 +280,14 @@ export default function CatalogoProductos() {
                 No se encontraron productos con ese filtro.
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mx-20">
                 {productosFiltrados.map((producto, index) => (
                   <div
                     key={index}
                     className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all group animate-fade-in"
                     style={{ animationDelay: `${index * 40}ms` }} // ← Delay muy pequeño y natural
                   >
-                    <div className="relative h-64 bg-gray-100 overflow-hidden">
+                    <div className="relative h-64 bg-orange-50 overflow-hidden">
                       <Image
                         src={producto.imagen}
                         alt={producto.nombre}

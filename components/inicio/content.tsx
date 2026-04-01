@@ -5,7 +5,7 @@ const features = [
     icon: Package,
     title: "Soluciones Innovadoras",
     description:
-      "Ofrecemos empaques y productos diseñados para optimizar la logística y presentación de tu negocio con estándares internacionales.",
+      "Diseñamos la estructura perfecta para potenciar su marca y realzar la esencia de sus productos con nuestros empaques de alta calidad.",
   },
   {
     icon: Box,
@@ -23,20 +23,28 @@ const features = [
 
 export function Features() {
   return (
-    <section className="bg-gray-100 py-12 md:py-16 overflow-hidden">
+    <section className="bg-white py-12 md:py-16 overflow-hidden">
+      <div className="font-bold text-5xl flex flex-row justify-center mb-20">
+        ¿Por qué nos eligen?
+      </div>
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
         {features.map((feature, i) => {
           const Icon = feature.icon;
 
           return (
-            <div key={i} className="flex flex-col gap-4 items-center md:items-start text-center md:text-left group transition-all duration-300">
+            <div
+              key={i}
+              className="flex flex-col gap-4 items-center text-center group transition-all duration-300"
+            >
               {/* Icono */}
               <div className="w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-lg bg-orange-500 text-white group-hover:bg-orange-600 group-hover:scale-110 transition-all duration-300 shadow-lg shadow-orange-500/20">
                 <Icon size={22} />
               </div>
 
               {/* Título */}
-              <h3 className="font-semibold text-lg text-gray-900 group-hover:text-orange-600 transition-colors duration-300">{feature.title}</h3>
+              <h3 className="font-semibold text-lg text-gray-900 group-hover:text-orange-600 transition-colors duration-300">
+                {feature.title}
+              </h3>
 
               {/* Descripción */}
               <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
@@ -78,7 +86,9 @@ export function Catalog() {
     <section className="bg-gray-100 py-12 md:py-16">
       <div className="max-w-7xl mx-auto px-6">
         {/* Título */}
-        <h2 className="text-2xl font-semibold text-gray-900 text-center md:text-left">Nuestras Categorías</h2>
+        <h2 className="text-2xl font-semibold text-gray-900 text-center md:text-left">
+          Nuestras Categorías
+        </h2>
 
         {/* Línea naranja */}
         <div className="w-16 h-1 bg-orange-500 mt-2 mb-10 rounded mx-auto md:mx-0"></div>
@@ -94,10 +104,15 @@ export function Catalog() {
                 className="bg-white rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 p-4 md:p-6 flex flex-col items-center justify-center text-center gap-3 border border-transparent hover:border-orange-100 group"
               >
                 <div className="p-3 rounded-full bg-orange-50 group-hover:bg-orange-100 transition-colors duration-300">
-                  <Icon size={28} className="text-orange-600 group-hover:scale-110 transition-transform duration-300" />
+                  <Icon
+                    size={28}
+                    className="text-orange-600 group-hover:scale-110 transition-transform duration-300"
+                  />
                 </div>
 
-                <p className="text-xs md:text-sm font-medium text-gray-700 group-hover:text-orange-600 transition-colors duration-300">{cat.name}</p>
+                <p className="text-xs md:text-sm font-medium text-gray-700 group-hover:text-orange-600 transition-colors duration-300">
+                  {cat.name}
+                </p>
               </div>
             );
           })}
@@ -140,12 +155,16 @@ export default function AboutSection() {
             </div>
 
             <div className="group-hover:translate-x-1 transition-transform duration-300">
-              <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-orange-600 transition-colors duration-300">Misión</h3>
+              <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-orange-600 transition-colors duration-300">
+                Nuestra Misión
+              </h3>
 
               <p className="text-gray-600 text-sm leading-relaxed">
-                Proveer soluciones integrales de empaques y consumo masivo con los más altos
-                estándares de calidad, impulsando el crecimiento de nuestros clientes a través de
-                una cadena de suministro eficiente y confiable.
+                Nuestra misión es ser el proveedor líder en el mercado de empaques y productos de
+                consumo masivo, a través de soluciones innovadoras y de alta calidad que satisfagan
+                las necesidades de nuestros clientes, ofreciendo un servicio excepcional que permita
+                establecer relaciones sólidas y duraderas de la mano de fabricantes y marcas
+                reconocidas que cumplan con los estándares más exigentes de calidad.
               </p>
             </div>
           </div>
@@ -157,12 +176,16 @@ export default function AboutSection() {
             </div>
 
             <div className="group-hover:translate-x-1 transition-transform duration-300">
-              <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-orange-600 transition-colors duration-300">Visión</h3>
+              <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-orange-600 transition-colors duration-300">
+                Nuestra Visión
+              </h3>
 
               <p className="text-gray-600 text-sm leading-relaxed">
-                Ser el referente nacional en la distribución de productos de consumo masivo y
-                empaques, reconocidos por nuestra innovación logística y compromiso con la
-                sostenibilidad en el Ecuador.
+                Nuestra visión es ser una empresa reconocida por la calidad de nuestros productos y
+                la satisfacción total de nuestros clientes. Buscamos expandir nuestra presencia en
+                nuevos mercados y fortalecer nuestra participación en los mercados existentes,
+                ofreciendo un catálogo amplio y diversificado que permita la constante mejora y la
+                adaptación al cambio, mediante una cultura de innovación y aprendizaje continuo.
               </p>
             </div>
           </div>

@@ -61,18 +61,18 @@ export default function Home() {
             {/* Títulos principales */}
             <div className="space-y-1 md:space-y-3 animate-fade-in-left">
               <h1 className="font-bold text-4xl md:text-6xl lg:text-7xl text-gray-900 leading-tight">
-                Empaques que Impulsan tu
+                Productos que hacen tu vida
               </h1>
               <h1 className="font-bold text-4xl md:text-6xl lg:text-7xl text-orange-500 leading-tight">
-                Negocio
+                Más Fácil
               </h1>
             </div>
 
             {/* Descripción */}
             <div className="max-w-xl animate-fade-in-up">
               <p className="text-gray-700 text-base md:text-lg lg:text-xl leading-relaxed">
-                Especialistas en empaques termoformados y flexibles de alta calidad para negocios y
-                distribuidores que buscan eficiencia y presentación premium.
+                Empaques flexibles y termoformados de alta calidad, diseñados para proteger y
+                potenciar la imagen de sus productos.
               </p>
             </div>
 

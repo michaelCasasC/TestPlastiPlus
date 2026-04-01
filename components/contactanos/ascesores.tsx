@@ -94,11 +94,6 @@ export default function AsesoresComerciales() {
                   <span className="inline-block bg-orange-100 text-orange-700 text-xs font-medium px-3 py-1 rounded-full mb-3">
                     {asesor.ciudad.toUpperCase()}
                   </span>
-                  {asesor.esPrincipal && (
-                    <span className="ml-2 text-[10px] font-bold text-orange-600 tracking-widest">
-                      HUB PRINCIPAL
-                    </span>
-                  )}
                 </div>
                 <div className="w-8 h-8 bg-orange-100 rounded-2xl flex items-center justify-center group-hover:bg-orange-200 transition-colors">
                   <Phone className="w-4 h-4 text-orange-600" />
@@ -111,10 +106,6 @@ export default function AsesoresComerciales() {
               >
                 {asesor.telefono}
               </a>
-
-              {asesor.horario && <p className="text-sm text-gray-500">{asesor.horario}</p>}
-
-              {asesor.tipo && <p className="text-sm text-gray-600 mt-1">{asesor.tipo}</p>}
             </div>
           ))}
         </div>

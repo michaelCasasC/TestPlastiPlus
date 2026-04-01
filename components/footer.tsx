@@ -8,9 +8,9 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-8">
           {/* Columna 1: Plastiplus */}
           <div>
-            <h3 className="text-2xl font-bold mb-4">Plastiplus</h3>
+            <h3 className="text-2xl font-bold mb-4">PlastiPlus</h3>
             <p className="text-gray-400 leading-relaxed max-w-xs">
-              Líderes en empaques de alta gama y soluciones industriales de empaque flexible.
+              Soluciones avanzadas en empaques flexibles y termoformados de alta calidad.
             </p>
           </div>
 
@@ -43,7 +43,7 @@ export default function Footer() {
             <h4 className="font-semibold text-lg mb-5 text-white">LEGAL</h4>
             <ul className="space-y-3 text-gray-400">
               <li>
-                <Link href="/aviso-privacidad" className="hover:text-white transition-colors">
+                <Link href="/documentos" className="hover:text-white transition-colors">
                   Documentos Electronicos
                 </Link>
               </li>
@@ -54,7 +54,7 @@ export default function Footer() {
         {/* Línea divisoria */}
         <div className="border-t border-gray-800 mt-16 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-            <p>© {new Date().getFullYear()} Plastiplus. Excelencia en Empaques de Alta Gama.</p>
+            <p>© {new Date().getFullYear()} PlastiPlus. Excelencia en empaques de alta calidad .</p>
 
             <p className="mt-4 md:mt-0">Santo Domingo • Ecuador</p>
           </div>

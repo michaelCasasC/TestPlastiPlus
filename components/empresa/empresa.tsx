@@ -8,7 +8,7 @@ const valores = [
   {
     icon: Award,
     titulo: "Calidad",
-    descripcion: "Estándares técnicos rigurosos en cada uno de nuestros productos.",
+    descripcion: "Excelencia técnica garantizada en cada solución de empaque.",
   },
   {
     icon: Lightbulb,
@@ -18,12 +18,12 @@ const valores = [
   {
     icon: Handshake,
     titulo: "Compromiso",
-    descripcion: "Lealtad y cumplimiento con los tiempos de nuestros clientes.",
+    descripcion: "Distribución rigurosa y puntualidad garantizada",
   },
   {
     icon: Users,
     titulo: "Servicio al Cliente",
-    descripcion: "Atención personalizada y técnica para cada requerimiento.",
+    descripcion: "Soluciones personalizadas y experto acompañamiento técnico",
   },
 ];
 
@@ -36,7 +36,7 @@ export default function Empresa() {
           {/* Imagen */}
           <div className="absolute inset-0 z-0">
             <Image
-              src="/images/empresa/heroEmpresa.png"
+              src="/images/Empresa/heroEmpresa.png"
               alt="Plastiplus - Almacén y productos"
               fill
               className="object-cover animate-subtle-zoom"
@@ -98,12 +98,16 @@ export default function Empresa() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-12">
                 <div className="bg-gray-50 border border-gray-100 p-8 rounded-3xl animate-fade-in-up hover:shadow-md transition-all">
                   <div className="font-semibold text-orange-600 mb-2">ESPECIALIZACIÓN</div>
-                  <div className="text-xl font-medium text-gray-900">Empaques Técnicos</div>
+                  <div className="text-lg text-gray-700 leading-relaxed space-y-6">
+                    Empaques Flexibles y Termoformados
+                  </div>
                 </div>
 
                 <div className="bg-gray-50 border border-gray-100 p-8 rounded-3xl animate-fade-in-up hover:shadow-md transition-all">
                   <div className="font-semibold text-orange-600 mb-2">ENFOQUE</div>
-                  <div className="text-xl font-medium text-gray-900">Eficiencia B2B</div>
+                  <div className="text-lg text-gray-700 leading-relaxed space-y-6">
+                    Mercados Tradicionales, modernos y consumidor final.
+                  </div>
                 </div>
               </div>
             </div>

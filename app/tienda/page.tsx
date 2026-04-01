@@ -6,7 +6,9 @@ export default function Tienda() {
   return (
     <main>
       <Navbar />
-      <TiendaDigital />
+      <div className=" min-h-screen flex flex-col items-center justify-center gap-4 mt-32 text-6xl ">
+        ¡En mantenimiento!
+      </div>
       <Footer />
     </main>
   );
