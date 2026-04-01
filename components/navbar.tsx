@@ -1,37 +1,42 @@
 "use client";
 
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import { Menu, X } from "lucide-react";
 
 const links = [
   { name: "Inicio", href: "/" },
   { name: "Productos", href: "/productos" },
-  //{ name: "Tienda Digital", href: "/tienda" },
   { name: "La Empresa", href: "/empresa" },
   { name: "Contáctanos", href: "/contactanos" },
-  { name: "Documentos Electronicos", href: "/documentos" },
+  { name: "Documentos Electrónicos", href: "/documentos" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleMenu = () => setIsOpen(!isOpen);
 
   return (
-    <header className="w-full  bg-white fixed z-100 shadow-md">
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 h-20">
+    <header className="w-full bg-white fixed top-0 left-0 z-[100] shadow-md">
+      <div className="max-w-7xl mx-auto flex items-center justify-between px-4 md:px-6 h-20">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2" onClick={() => setIsOpen(false)}>
           <Image
             src="/images/logo-plastiplus.svg"
             alt="PlastiPlus"
-            width={200}
-            height={80}
+            width={160}
+            height={60}
+            className="md:w-[200px] md:h-[80px]"
             priority
           />
         </Link>
 
-        {/* Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+        {/* Desktop Navigation */}
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
           {links.map((link) => {
             const active = pathname === link.href;
 
@@ -39,7 +44,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`text-sm font-medium transition relative
+                className={`text-sm font-medium transition relative whitespace-nowrap
                 ${active ? "text-orange-500" : "text-gray-700 hover:text-orange-500"}`}
               >
                 {link.name}
@@ -52,13 +57,79 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* CTA Button */}
-        <Link
-          href="/tienda"
-          className="bg-amber-900 hover:bg-orange-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition"
+        {/* Desktop CTA Button */}
+        <div className="hidden lg:block">
+          <Link
+            href="/tienda"
+            className="bg-amber-900 hover:bg-orange-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition"
+          >
+            Tienda Digital
+          </Link>
+        </div>
+
+        {/* Mobile Menu Toggle */}
+        <button
+          className="lg:hidden p-2 text-gray-700 hover:text-orange-500 focus:outline-none"
+          onClick={toggleMenu}
+          aria-label="Abrir menú"
         >
-          Tienda Digital
-        </Link>
+          {isOpen ? <X size={28} /> : <Menu size={28} />}
+        </button>
+      </div>
+
+      {/* Mobile Sidebar Navigation */}
+      <div
+        className={`fixed inset-0 bg-black/50 lg:hidden transition-opacity duration-300 z-40 ${
+          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={toggleMenu}
+      />
+      
+      <div
+        className={`fixed top-0 right-0 h-full w-[280px] bg-white lg:hidden transition-transform duration-300 z-50 shadow-xl ${
+          isOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <div className="flex flex-col h-full p-6">
+          <div className="flex items-center justify-between mb-10">
+            <span className="font-bold text-xl text-gray-900">Menú</span>
+            <button
+              onClick={toggleMenu}
+              className="p-2 text-gray-700 hover:text-orange-500"
+              aria-label="Cerrar menú"
+            >
+              <X size={24} />
+            </button>
+          </div>
+
+          <nav className="flex flex-col gap-6">
+            {links.map((link) => {
+              const active = pathname === link.href;
+
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  onClick={toggleMenu}
+                  className={`text-lg font-medium transition
+                  ${active ? "text-orange-500" : "text-gray-700 hover:text-orange-500"}`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="mt-auto pt-10 border-t border-gray-100">
+            <Link
+              href="/tienda"
+              onClick={toggleMenu}
+              className="block w-full text-center bg-amber-900 hover:bg-orange-700 text-white px-5 py-3 rounded-xl font-semibold transition"
+            >
+              Tienda Digital
+            </Link>
+          </div>
+        </div>
       </div>
     </header>
   );
