@@ -28,9 +28,9 @@ export default function Navbar() {
           <Image
             src="/images/logo-plastiplus.svg"
             alt="PlastiPlus"
-            width={160}
-            height={60}
-            className="md:w-[200px] md:h-[80px]"
+            width={220}
+            height={88}
+            className="w-44 md:w-52 lg:w-50 h-auto"
             priority
           />
         </Link>
@@ -84,7 +84,7 @@ export default function Navbar() {
         }`}
         onClick={toggleMenu}
       />
-      
+
       <div
         className={`fixed top-0 right-0 h-full w-[280px] bg-white lg:hidden transition-transform duration-300 z-50 shadow-xl ${
           isOpen ? "translate-x-0" : "translate-x-full"
