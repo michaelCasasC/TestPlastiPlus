@@ -1,9 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { Award, Lightbulb, Handshake, Users } from "lucide-react";
-import { useState } from "react";
 
 const valores = [
   {
@@ -33,20 +32,23 @@ export default function Empresa() {
 
   return (
     <>
-      {/* ====================== HERO ====================== */}
+      {/* ================= HERO ================= */}
       <section className="bg-white mt-20">
         <div className="relative h-[450px] md:h-[650px] flex items-center overflow-hidden">
-          {/* Video de fondo */}
-          <div className="absolute inset-0 z-0 cursor-pointer" onClick={() => setOpenVideo(true)}>
+          {/* VIDEO HERO */}
+          <div
+            className="absolute inset-0 z-0 cursor-pointer"
+            onPointerDown={() => setOpenVideo(true)}
+          >
             <video autoPlay muted loop playsInline className="w-full h-full object-cover">
               <source src="/images/video/videoCorporativo.mp4" type="video/mp4" />
             </video>
 
-            {/* Overlay oscuro */}
-            <div className="absolute inset-0 bg-black/60" />
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-black/60 pointer-events-none" />
           </div>
 
-          {/* Contenido */}
+          {/* CONTENIDO */}
           <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-6 text-center text-white">
             <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 md:px-5 py-2 rounded-full mb-4 md:mb-6 animate-fade-in-down">
               <span className="text-[10px] md:text-sm font-medium tracking-widest">
@@ -71,35 +73,34 @@ export default function Empresa() {
           </div>
         </div>
 
-        {/* ====================== QUIENES SOMOS ====================== */}
+        {/* ================= QUIENES SOMOS ================= */}
+
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20">
           <div className="grid lg:grid-cols-2 gap-10 md:gap-16 items-center">
             <div className="space-y-6 md:space-y-8">
-              <div className="flex items-center gap-3 animate-fade-in-left">
+              <div className="flex items-center gap-3">
                 <div className="h-px w-8 md:w-12 bg-orange-500" />
                 <span className="text-orange-600 text-sm md:text-base font-medium tracking-widest">
                   CONÓCENOS
                 </span>
               </div>
 
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 animate-fade-in-up">
-                ¿Quiénes Somos?
-              </h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900">¿Quiénes Somos?</h2>
 
               <div className="text-base md:text-lg text-gray-700 leading-relaxed space-y-4 md:space-y-6">
-                <p className="animate-fade-in-up">
+                <p>
                   Nos especializamos en la comercialización de productos de consumo masivo, con un
                   enfoque técnico en empaques termoformados y flexibles de alta calidad.
                 </p>
 
-                <p className="animate-fade-in-up">
+                <p>
                   Nuestro objetivo es ofrecer soluciones que optimicen la operación de negocios y
                   distribuidores, garantizando calidad, eficiencia y confianza.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mt-8 md:mt-12">
-                <div className="bg-gray-50 border border-gray-100 p-6 md:p-8 rounded-2xl md:rounded-3xl animate-fade-in-up hover:shadow-md transition-all">
+                <div className="bg-gray-50 border border-gray-100 p-6 md:p-8 rounded-2xl md:rounded-3xl hover:shadow-md transition-all">
                   <div className="font-semibold text-orange-600 text-sm mb-2 uppercase tracking-wide">
                     ESPECIALIZACIÓN
                   </div>
@@ -108,7 +109,7 @@ export default function Empresa() {
                   </div>
                 </div>
 
-                <div className="bg-gray-50 border border-gray-100 p-6 md:p-8 rounded-2xl md:rounded-3xl animate-fade-in-up hover:shadow-md transition-all">
+                <div className="bg-gray-50 border border-gray-100 p-6 md:p-8 rounded-2xl md:rounded-3xl hover:shadow-md transition-all">
                   <div className="font-semibold text-orange-600 text-sm mb-2 uppercase tracking-wide">
                     ENFOQUE
                   </div>
@@ -119,7 +120,7 @@ export default function Empresa() {
               </div>
             </div>
 
-            <div className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-xl aspect-video lg:aspect-auto lg:h-full h-auto min-h-[200px] md:min-h-[420px] animate-fade-in-right">
+            <div className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-xl aspect-video lg:aspect-auto lg:h-full min-h-[250px] md:min-h-[420px]">
               <Image
                 src="/images/Empresa/quienesSomos.png"
                 alt="Proceso de producción Plastiplus"
@@ -131,16 +132,24 @@ export default function Empresa() {
         </div>
       </section>
 
-      {/* ====================== MODAL VIDEO ====================== */}
+      {/* ================= MODAL VIDEO ================= */}
 
       {openVideo && (
         <div
-          className="fixed inset-0 bg-black/90 z-[999] flex items-center justify-center"
-          onClick={() => setOpenVideo(false)}
+          className="fixed inset-0 bg-black/90 z-[999] flex items-center justify-center p-4"
+          onPointerDown={() => setOpenVideo(false)}
         >
-          <video controls autoPlay className="w-full h-full max-w-6xl">
-            <source src="/images/video/videoCorporativo.mp4" type="video/mp4" />
-          </video>
+          <div className="relative w-full max-w-6xl">
+            <video
+              controls
+              autoPlay
+              playsInline
+              className="w-full h-auto rounded-xl"
+              onPointerDown={(e) => e.stopPropagation()}
+            >
+              <source src="/images/video/videoCorporativo.mp4" type="video/mp4" />
+            </video>
+          </div>
         </div>
       )}
 
