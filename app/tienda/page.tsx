@@ -1,14 +1,24 @@
 import Navbar from "@/components/navbar";
-import TiendaDigital from "@/components/tiendaDigital/tienda";
 import Footer from "@/components/footer";
+import Image from "next/image";
 
 export default function Tienda() {
   return (
-    <main>
+    <main className="min-h-screen flex flex-col">
       <Navbar />
-      <div className=" min-h-screen flex flex-col items-center justify-center gap-4 mt-32 text-6xl ">
-        ¡En mantenimiento!
+
+      {/* Contenido que ocupa el espacio restante */}
+      <div className="flex-1 flex items-center justify-center">
+        <Image
+          src="/images/mantenimiento.gif"
+          alt="Sitio en mantenimiento"
+          width={1200}
+          height={600}
+          className="w-full h-200 object-contain"
+          unoptimized
+        />
       </div>
+
       <Footer />
     </main>
   );
