@@ -50,7 +50,7 @@ export default function Home() {
 
         {/* Contenido Hero */}
         <div className="relative z-40 max-w-7xl mx-auto px-6 md:px-12 w-full pt-10 md:pt-0">
-          <div className="flex flex-col gap-6 md:gap-8 max-w-3xl">
+          <div className="flex flex-col gap-8 md:gap-10 max-w-3xl">
             {/* Tag superior */}
             <div className="inline-flex items-center justify-center rounded-full bg-orange-100 px-4 py-1 w-fit animate-fade-in-down">
               <p className="text-xs md:text-sm font-bold text-orange-600 tracking-wider">
@@ -59,11 +59,14 @@ export default function Home() {
             </div>
 
             {/* Títulos principales */}
-            <div className="space-y-1 md:space-y-3 animate-fade-in-left">
-              <h1 className="font-bold text-4xl md:text-6xl lg:text-7xl text-gray-900 leading-tight">
-                Productos que hacen tu vida
+            <div className="animate-fade-in-left space-y-[-0.5rem]">
+              <h1 className="font-bold text-5xl md:text-6xl lg:text-8xl text-gray-900 leading-[1.1]">
+                Productos
               </h1>
-              <h1 className="font-bold text-4xl md:text-6xl lg:text-7xl text-orange-500 leading-tight">
+              <h1 className="font-extralight text-2xl md:text-6xl lg:text-5xl text-gray-700 leading-[1.1]">
+                que hacen tu vida
+              </h1>
+              <h1 className="font-bold text-5xl md:text-6xl lg:text-8xl text-orange-500 leading-[1.1]">
                 Más Fácil
               </h1>
             </div>
